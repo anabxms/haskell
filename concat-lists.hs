@@ -13,10 +13,16 @@ my_elem n (x : xs) | n == x    = True           -- Se a variável é igual ao el
                    | otherwise = my_elem n (xs) -- Se não, continua
 
 -- 3) Remove os elementos duplicados
+-- Mantém a primeira ocorrência de cada elemento: tira o resto da lista toda vez
+-- que repete o elemento já visto, igual o nub de verdade.
 my_nub :: (Eq a) => [a] -> [a]                  -- Recebe uma lista e retorna outra - semelhante a função nub
-my_nub []                      = []             -- Se as listas forem vazias, retorna vazia
-my_nub (x : xs) | my_elem x xs = my_nub xs      -- Se a lista não ta vazia, então ele confere se os elementos são iguais, se são ele continua com a recursão
-                | otherwise    = x : my_nub xs  -- Se os elementos não forem iguais, ele add na lista
+my_nub []       = []                            -- Se a lista for vazia, retorna vazia
+my_nub (x : xs) = x : my_nub (semRepeticoes x xs) -- Guarda o elemento e tira as repetições dele do resto
+
+semRepeticoes :: (Eq a) => a -> [a] -> [a]
+semRepeticoes _ []                  = []
+semRepeticoes n (x : xs) | n == x    = semRepeticoes n xs      -- repetição do elemento n: descarta
+                          | otherwise = x : semRepeticoes n xs -- diferente: mantém
 
 -- 4) Concatenar e remover
 remove :: (Eq a) => [[a]] -> [a]
