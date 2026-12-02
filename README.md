@@ -13,7 +13,7 @@ Caso você esteja em outro sistema operacional, tenha dúvidas, ou dificuldades,
 Clone este repositório:
 
 ```
-$ git clone <https://github.com/anabxms/haskell>
+$ git clone https://github.com/anabxms/haskell
 ```
 
 Abra o **GHCI**, que é o modo interativo do Haskell 
