@@ -53,7 +53,7 @@ uniqueList (x:xs) | my_elem x xs = False
 checkSudoku :: (Eq a) => [[a]] -> Bool
 checkSudoku []                             = True
 checkSudoku (xs:xss) | not (uniqueList xs) = False
-                     | otherwise = uniqueList xss
+                     | otherwise = checkSudoku xss
 
 
                    
